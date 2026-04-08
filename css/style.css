@@ -1,0 +1,215 @@
+/* The Last Human Game — ARC-AGI-3 Inspired */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #f0f6fc;
+  --text-dim: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --purple: #bc8cff;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Menu ── */
+
+#menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  max-width: 600px;
+  text-align: center;
+}
+
+#menu h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+.tagline {
+  font-size: 0.75rem;
+  color: var(--purple);
+  opacity: 0.7;
+}
+
+.game-list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.game-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 16px 32px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.game-btn:hover {
+  border-color: var(--accent);
+  background: #1c2333;
+  transform: translateY(-2px);
+}
+
+.game-btn:active {
+  transform: translateY(0);
+}
+
+.score-badge {
+  font-size: 0.75rem;
+  color: var(--green);
+  display: block;
+}
+
+.overall-score {
+  font-size: 1.1rem;
+  color: var(--green);
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.5;
+  margin-top: 20px;
+}
+
+/* ── Game Canvas ── */
+
+#canvas-container {
+  width: min(80vh, 80vw);
+  height: min(80vh, 80vw);
+  max-width: 640px;
+  max-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-canvas {
+  display: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ── HUD ── */
+
+#hud {
+  display: none;
+  width: min(80vh, 80vw);
+  max-width: 640px;
+  justify-content: space-between;
+  padding: 8px 4px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+#hud span {
+  min-width: 100px;
+}
+
+#hud-actions { text-align: left; }
+#hud-level { text-align: center; }
+#hud-score { text-align: right; color: var(--green); }
+
+/* ── Overlay ── */
+
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(13, 17, 23, 0.85);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+#overlay-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  max-width: 400px;
+}
+
+#overlay-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--green);
+}
+
+#overlay-body p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+#overlay-body strong {
+  color: var(--text);
+}
+
+.overlay-hint {
+  font-size: 0.75rem !important;
+  color: var(--text-dim) !important;
+  opacity: 0.5;
+  margin-top: 16px !important;
+}
+
+#overlay-body .game-btn {
+  margin-top: 20px;
+}
